@@ -81,6 +81,11 @@ class CryptoWallet(FlowsintType):
         if re.match(bitcoin_segwit_pattern, line):
             return True
 
+        # Nano (XNO) pattern: nano_ (or legacy xrb_), then 60 base32 characters
+        nano_pattern = r"^(?:nano|xrb)_[13][13-9a-km-uw-z]{59}$"
+        if re.match(nano_pattern, line):
+            return True
+
         return False
 
 
