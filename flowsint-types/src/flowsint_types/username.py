@@ -70,6 +70,14 @@ class Username(FlowsintType):
         if len(raw) in (32, 40, 64) and re.fullmatch(r"[0-9a-fA-F]+", raw):
             return False
 
+        # Don't claim cryptocurrency wallet addresses either (a Bitcoin or Nano
+        # address is also a run of letters, digits and underscores); those are
+        # CryptoWallet entities, whatever the registration order.
+        from .wallet import CryptoWallet  # local import: keeps type registration order
+
+        if not line.startswith("@") and CryptoWallet.detect(raw):
+            return False
+
         # Username pattern: 3-80 characters, only letters, numbers, underscores, hyphens.
         # This is intentionally restrictive to avoid false positives.
         return bool(re.fullmatch(r"[a-zA-Z0-9_-]{3,80}", raw))
