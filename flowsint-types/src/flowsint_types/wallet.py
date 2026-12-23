@@ -55,7 +55,7 @@ class CryptoWallet(FlowsintType):
         return self
 
     @classmethod
-    def from_string(cls, line: str):
+    def from_string(cls, line: str) -> Self:
         """Parse a crypto wallet from a raw string."""
         return cls(address=line.strip())
 
@@ -248,7 +248,7 @@ class CryptoNFT(FlowsintType):
     )
 
     @property
-    def uid(self):
+    def uid(self) -> str:
         return f"{self.contract_address}:{self.token_id}"
 
     @field_validator("contract_address")

@@ -49,7 +49,7 @@ class Username(FlowsintType):
         return self
 
     @classmethod
-    def from_string(cls, line: str):
+    def from_string(cls, line: str) -> Self:
         """Parse a username from a raw string."""
         return cls(value=line.strip())
 
